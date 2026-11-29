@@ -56,3 +56,4 @@ table.data tbody tr{transition:background .2s}
 #app.admin-mode .admin-hub-kicker{background:rgba(59,130,246,.14)!important;color:var(--teal)!important;border-color:transparent!important}
 #app.admin-mode .topbar-title::before{background:rgba(59,130,246,.14)!important;color:var(--teal)!important}
 #app.admin-mode #view-admin-dashboard .admin-hub-icon.academic,.admin-booklet-icon{background:rgba(59,130,246,.14)!important;color:var(--teal)!important}
+
