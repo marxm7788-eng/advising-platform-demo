@@ -45,3 +45,14 @@ table.data tbody tr{transition:background .2s}
 .adx-bar i{background:linear-gradient(90deg,#2563eb,#60a5fa)!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:700px){#app::before,#app::after{filter:blur(60px)}.card{border-radius:16px!important}}
+/* إزالة لمسات الذهب: كل التمييز أزرق */
+#app .sidebar-avatar,#app.admin-mode #view-admin-dashboard .admin-hub-avatar{background:linear-gradient(135deg,#2563eb,#60a5fa)!important;color:#fff!important}
+#app.admin-mode .nav-item.active{background:rgba(91,157,255,.18)!important;border-color:rgba(150,190,255,.28)!important;box-shadow:inset -3px 0 #5b9dff!important}
+#app.admin-mode .nav-item.active i,#app.admin-mode .nav-item:hover i{color:#9cc2ff!important}
+#app.admin-mode #user-chip-role{background:rgba(91,157,255,.18)!important;color:#bcd5ff!important}
+#app.admin-mode .topbar,#app.admin-mode .admin-hub-intro,#app.admin-mode #view-admin-dashboard .admin-hub-intro,html[data-theme="dark"] #app.admin-mode #view-admin-dashboard .admin-hub-intro{background:var(--gl-glass)!important;background-image:radial-gradient(circle at 8% 5%,rgba(59,130,246,.18),transparent 30%)!important}
+#app.admin-mode .topbar{background:var(--gl-glass-2)!important}
+.badge-amber,.notif-item .n-ico.warn{background:rgba(59,130,246,.16)!important;color:var(--teal)!important}
+#app.admin-mode .admin-hub-kicker{background:rgba(59,130,246,.14)!important;color:var(--teal)!important;border-color:transparent!important}
+#app.admin-mode .topbar-title::before{background:rgba(59,130,246,.14)!important;color:var(--teal)!important}
+#app.admin-mode #view-admin-dashboard .admin-hub-icon.academic,.admin-booklet-icon{background:rgba(59,130,246,.14)!important;color:var(--teal)!important}
