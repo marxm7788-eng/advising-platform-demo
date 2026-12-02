@@ -337,3 +337,21 @@
   apply();
   document.addEventListener('DOMContentLoaded', apply);
 })();
+
+/* ترويسة موحدة للصفحات التي بلا ترويسة (نفس شكل بقية صفحات الوحدة) */
+(function () {
+  const ICONS = { services: 'fa-globe', 'ss-new': 'fa-file-circle-plus', 'ss-track': 'fa-location-dot', 'my-requests': 'fa-list-check', 'students-mgmt': 'fa-user-graduate', assignments: 'fa-user-tie' };
+  function fix() {
+    const v = document.querySelector('.view:not(.hidden)');
+    if (!v || v.querySelector('.adx-head,.page-header,.talent-hero,.talent-admin-hero,.gpa-hero,.admin-hub-intro,.dean-hero,.welcome-banner')) return;
+    const id = (v.id || '').replace('view-', ''); if (!ICONS[id]) return;
+    const t = (document.getElementById('topbar-title') || {}).textContent || '';
+    v.insertAdjacentHTML('afterbegin', `<div class="adx-head"><div class="adx-head-ico"><i class="fas ${ICONS[id]}"></i></div><div class="adx-head-txt"><div class="fw-extrabold">${t}</div></div></div>`);
+  }
+  function hook() {
+    if (!window.App || App.__adxHead) return; App.__adxHead = true;
+    const nav = App.navigate; App.navigate = function () { const r = nav.apply(this, arguments); setTimeout(fix, 60); return r; };
+  }
+  hook(); document.addEventListener('DOMContentLoaded', hook); window.addEventListener('load', hook);
+})();
+
