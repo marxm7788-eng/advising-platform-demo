@@ -82,3 +82,22 @@ html[data-theme="dark"] .talent-stats>div{background:var(--gl-glass)!important;b
 html[data-theme="dark"] #app .admin-hub-user,html[data-theme="dark"] #app .admin-hub-user *{color:#e8eef7!important}
 html[data-theme="dark"] #app .admin-hub-user small,html[data-theme="dark"] #app .admin-hub-user span{color:#a9b8ca!important}
 
+/* تحسينات عامة: تركيز لوحة المفاتيح، الجداول، التمرير، الأرقام */
+:focus-visible{outline:2px solid var(--teal-500);outline-offset:2px;border-radius:8px}
+.btn:focus-visible,.nav-item:focus-visible{outline-offset:3px}
+::selection{background:rgba(59,130,246,.28)}
+*{scrollbar-width:thin;scrollbar-color:rgba(91,141,239,.45) transparent}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(91,141,239,.4);border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+table.data tbody tr:hover td{background:rgba(59,130,246,.07)}
+table.data td,table.data th{font-variant-numeric:tabular-nums}
+.table-wrap{border-radius:14px}
+.empty-state{padding:2.2rem 1rem;color:var(--gray-500)}
+.empty-state i{font-size:2.2rem;opacity:.55;margin-bottom:.5rem;display:block}
+.badge{border-radius:99px}
+.btn-danger{background:linear-gradient(135deg,#dc2626,#ef4444)!important;border:0!important;color:#fff!important}
+.btn-outline{background:var(--gl-glass)!important;border:1px solid var(--gl-line)!important}
+.btn-outline:hover{border-color:var(--teal)!important;color:var(--teal)}
+.modal{animation:glIn .3s var(--gl-ease) both}
+.toast{border-radius:14px!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+@media print{#app::before,#app::after,.sidebar,.topbar,.btn{display:none!important}.main-area{margin:0!important}body{background:#fff!important}.card{box-shadow:none!important;backdrop-filter:none!important;background:#fff!important;border:1px solid #ccd}}
+
