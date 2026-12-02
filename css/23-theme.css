@@ -5,8 +5,8 @@
   --navy: #0c1e36;
   --navy-600: #163456;
   --navy-500: #1e4470;
-  --teal: #2dd4bf;
-  --teal-500: #5eead4;
+  --teal: #7bb2ff;
+  --teal-500: #bfdbfe;
   --teal-50: #102b2e;
   --blue: #60a5fa;
   --blue-50: #14243a;
@@ -194,7 +194,7 @@ html[data-theme="dark"] #app .theme-toggle-btn,
 html[data-theme="dark"] #app .notif-bell-btn { color: #dce6f1; background: #172437; border-color: #33455c; }
 html[data-theme="dark"] #app .theme-toggle-btn { color: #f1d18a; }
 html[data-theme="dark"] #app .theme-toggle-btn:hover,
-html[data-theme="dark"] #app .notif-bell-btn:hover { color: #5eead4; background: #22334a; border-color: #2dd4bf; }
+html[data-theme="dark"] #app .notif-bell-btn:hover { color: #bfdbfe; background: #22334a; border-color: #7bb2ff; }
 
 /* =========================================================
    Unified dark theme coverage — all portal surfaces and states
@@ -283,7 +283,7 @@ html[data-theme="dark"] .sp-type-core { background: #17345c; color: #bfdbfe; }
 html[data-theme="dark"] .sp-type-uni { background: #45351d; color: #fde68a; }
 html[data-theme="dark"] .sp-type-opt { background: #382552; color: #ddd6fe; }
 html[data-theme="dark"] .landing-theme-toggle { color: #f1d18a; background: rgba(17,28,43,.78); border-color: rgba(255,255,255,.25); }
-html[data-theme="dark"] .landing-theme-toggle:hover { color: #5eead4; background: rgba(34,51,74,.95); }
+html[data-theme="dark"] .landing-theme-toggle:hover { color: #bfdbfe; background: rgba(34,51,74,.95); }
 
 .landing-theme-toggle { position: absolute; left: 1.5rem; top: .85rem; z-index: 2; color: #fff; background: rgba(7,26,51,.55); border-color: rgba(255,255,255,.28); }
 .landing-theme-toggle:hover { color: #99f6e4; background: rgba(255,255,255,.14); }
@@ -362,7 +362,7 @@ html[data-theme="dark"] #view-student-dashboard .qa-tile {
   background: linear-gradient(145deg, #121d2c, #17283c);
   border-color: #2b3b50;
 }
-html[data-theme="dark"] #view-student-dashboard .qa-tile:hover { background: #1b3046; border-color: #2dd4bf; }
+html[data-theme="dark"] #view-student-dashboard .qa-tile:hover { background: #1b3046; border-color: #7bb2ff; }
 html[data-theme="dark"] #view-student-dashboard .qa-icon { color: #6ee7d5; background: linear-gradient(135deg,#173b42,#18324b); }
 html[data-theme="dark"] #view-student-dashboard .fw-bold.text-sm { color: #edf3fa; }
 
@@ -412,7 +412,7 @@ html[data-theme="dark"] #study-plan-body .sp-graph-node {
 html[data-theme="dark"] #study-plan-body .sp-name,
 html[data-theme="dark"] #study-plan-body .sp-graph-node strong { color: #edf3fa; }
 html[data-theme="dark"] #study-plan-body .sp-graph-column > header { background: linear-gradient(125deg,#142b49,#12615f); }
-html[data-theme="dark"] #study-plan-body .sp-graph-node { border-right-color: #2dd4bf; }
+html[data-theme="dark"] #study-plan-body .sp-graph-node { border-right-color: #7bb2ff; }
 html[data-theme="dark"] #study-plan-body .sp-graph-scroll { background-color: #0e1827; background-image: radial-gradient(circle at 1px 1px,#2b3b50 1px,transparent 1.5px); }
 html[data-theme="dark"] #study-plan-body .sp-elective-frame { background: linear-gradient(145deg,#282442,#171d31); border-color: #67549b; }
 html[data-theme="dark"] #study-plan-body .sp-elective-opt:nth-child(odd),
@@ -479,17 +479,17 @@ html[data-theme="dark"] .landing-page .login-panel {
   -webkit-backdrop-filter: blur(16px);
 }
 html[data-theme="dark"] .landing-page .login-panel-head h1 { color: #f1f6fc; }
-html[data-theme="dark"] .landing-page .login-panel-head .sub { color: #2dd4bf; }
+html[data-theme="dark"] .landing-page .login-panel-head .sub { color: #7bb2ff; }
 html[data-theme="dark"] .landing-page .login-panel-head .desc { color: #92a5bb; }
 html[data-theme="dark"] .landing-page .auth-tabs { background: rgba(255,255,255,.06); border: 1px solid rgba(148,163,184,.16); }
 html[data-theme="dark"] .landing-page .auth-tabs button { color: #9db0c6; }
 html[data-theme="dark"] .landing-page .auth-tabs button:hover { color: #d9e4f0; }
 html[data-theme="dark"] .landing-page .auth-tabs button.active {
-  background: linear-gradient(135deg, #0f766e, #14b8a6); color: #fff;
-  box-shadow: 0 6px 18px rgba(20,184,166,.35);
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff;
+  box-shadow: 0 6px 18px rgba(59,130,246,.35);
 }
 html[data-theme="dark"] .landing-page .login-panel .form-control:focus {
-  border-color: #2dd4bf !important; box-shadow: 0 0 0 3px rgba(45,212,191,.22);
+  border-color: #7bb2ff !important; box-shadow: 0 0 0 3px rgba(45,212,191,.22);
 }
 html[data-theme="dark"] .landing-page .login-panel .input-icon i { color: #6b7d94; }
 
@@ -531,13 +531,13 @@ html[data-theme="dark"] .landing-page .login-panel .input-icon i { color: #6b7d9
 }
 #app .sidebar-brand .sub::before {
   content: ""; width: 6px; height: 6px; border-radius: 2px;
-  background: #14b8a6; box-shadow: 0 0 8px rgba(20,184,166,.8);
+  background: #3b82f6; box-shadow: 0 0 8px rgba(59,130,246,.8);
 }
 
 /* شاشة ترحيب/وداع متحركة */
 .greet-overlay {
   position: fixed; inset: 0; z-index: 10070; display: grid; place-items: center;
-  background: url('../assets/4-campus1.webp') center / cover no-repeat, linear-gradient(135deg, #0c1e36 0%, #123250 60%, #0f766e 130%);
+  background: url('../assets/4-campus1.webp') center / cover no-repeat, linear-gradient(135deg, #0c1e36 0%, #123250 60%, #1d4ed8 130%);
   opacity: 0; pointer-events: none; transition: opacity .35s ease;
 }
 .greet-overlay::before {
@@ -588,17 +588,18 @@ html[data-theme="dark"] .sp-filters-head { border-color:rgba(148,163,184,.22); }
 /* حاسبة المعدل — اختيار الوضع والاستيراد */
 .gpa-mode-card { display:flex; justify-content:center; margin-bottom:1rem; }
 .gpa-mode-toggle button { min-width:150px; }
-.gpa-excel-dropzone { display:flex; flex-direction:column; align-items:center; gap:.4rem; padding:2rem 1.2rem; border:2px dashed rgba(20,184,166,.45); border-radius:16px; background:rgba(20,184,166,.05); cursor:pointer; text-align:center; transition:border-color .2s, background .2s; }
-.gpa-excel-dropzone:hover { border-color:var(--teal); background:rgba(20,184,166,.1); }
+.gpa-excel-dropzone { display:flex; flex-direction:column; align-items:center; gap:.4rem; padding:2rem 1.2rem; border:2px dashed rgba(59,130,246,.45); border-radius:16px; background:rgba(59,130,246,.05); cursor:pointer; text-align:center; transition:border-color .2s, background .2s; }
+.gpa-excel-dropzone:hover { border-color:var(--teal); background:rgba(59,130,246,.1); }
 .gpa-excel-dropzone i { font-size:1.8rem; color:var(--teal); }
 .gpa-excel-dropzone span { font-size:.8rem; color:var(--text-muted,#64748b); }
 .gpa-excel-note { margin-top:.8rem; font-size:.8rem; color:var(--text-muted,#64748b); display:flex; gap:.45rem; align-items:flex-start; }
 .gpa-excel-note i { color:var(--teal); margin-top:.15rem; }
-.gpa-excel-file-chip { display:inline-flex; align-items:center; gap:.45rem; background:rgba(20,184,166,.1); color:var(--teal); border:1px solid rgba(20,184,166,.3); border-radius:999px; padding:.35rem .9rem; font-size:.82rem; font-weight:700; margin-bottom:.8rem; }
+.gpa-excel-file-chip { display:inline-flex; align-items:center; gap:.45rem; background:rgba(59,130,246,.1); color:var(--teal); border:1px solid rgba(59,130,246,.3); border-radius:999px; padding:.35rem .9rem; font-size:.82rem; font-weight:700; margin-bottom:.8rem; }
 .gpa-excel-result { display:flex; gap:1rem; margin:.9rem 0; }
 .gpa-excel-result > div { flex:1; background:var(--navy); color:#fff; border-radius:14px; padding:.8rem 1rem; text-align:center; }
 .gpa-excel-result span { display:block; font-size:.75rem; opacity:.8; }
 .gpa-excel-result strong { font-size:1.4rem; }
 .gpa-excel-actions { display:flex; gap:.6rem; flex-wrap:wrap; }
-html[data-theme="dark"] .gpa-excel-dropzone { background:rgba(20,184,166,.08); }
+html[data-theme="dark"] .gpa-excel-dropzone { background:rgba(59,130,246,.08); }
 html[data-theme="dark"] .gpa-excel-note, html[data-theme="dark"] .gpa-excel-dropzone span { color:var(--text-muted); }
+
