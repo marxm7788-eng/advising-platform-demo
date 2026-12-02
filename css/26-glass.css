@@ -66,3 +66,19 @@ html[data-theme="dark"] #app.admin-mode #view-admin-dashboard .admin-hub-user st
 .gpa-hero{background:linear-gradient(135deg,#12315f,#1d4f9c 60%,#3b82f6)!important;box-shadow:0 18px 42px rgba(29,79,156,.2)!important}
 @media(max-width:560px){.portal-clock-date,.portal-clock-calendar,.portal-clock-divider{display:none!important}.portal-clock{padding:.3rem .55rem;min-height:40px}.topbar-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
+/* بقايا التيل والألوان الأخرى: كلها أزرق */
+.gpa-chooser-icon,.gpa-chooser-icon.gpa-chooser-icon-green{background:linear-gradient(135deg,#1d4f9c,#3b82f6)!important}
+.gpa-chooser-card:hover{border-color:var(--teal)!important;box-shadow:0 12px 26px rgba(37,99,235,.16)!important}
+.gpa-chooser-card em{color:var(--teal)!important}
+html[data-theme="dark"] .gpa-chooser-card{background:var(--gl-glass)!important;border-color:var(--gl-edge)!important}
+html[data-theme="dark"] .gpa-chooser-card b{color:#e8eef7!important}
+#app.admin-mode #view-admin-dashboard .admin-hub-icon.admin-hub-icon:is(.dean,.student,.requests,.students,.academic,.advisors,.forms){background:rgba(59,130,246,.14)!important;color:var(--teal)!important}
+.talent-stats i,.talent-mini-icon,.talent-hero-icon{color:var(--teal)!important}
+.talent-stats i,.talent-mini-icon{background:rgba(59,130,246,.14)!important}
+.talent-hero-icon,.talent-admin-hero>i{color:#bcd5ff!important}
+html[data-theme="dark"] .talent-stats>div{background:var(--gl-glass)!important;border-color:var(--gl-edge)!important;color:#cfdcec!important}
+.admin-hub-access i,.admin-hub-summary i{color:var(--teal)!important}
+#app.admin-mode .admin-hub-summary>*>:first-child,#app.admin-mode .admin-hub-summary i{background:rgba(59,130,246,.14)!important;color:var(--teal)!important}
+html[data-theme="dark"] #app .admin-hub-user,html[data-theme="dark"] #app .admin-hub-user *{color:#e8eef7!important}
+html[data-theme="dark"] #app .admin-hub-user small,html[data-theme="dark"] #app .admin-hub-user span{color:#a9b8ca!important}
+
