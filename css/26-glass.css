@@ -59,3 +59,7 @@ table.data tbody tr{transition:background .2s}
 #app.admin-mode #view-admin-dashboard .admin-hub-icon{background:rgba(59,130,246,.14)!important;color:var(--teal)!important}
 html[data-theme="dark"] #app.admin-mode #view-admin-dashboard .admin-hub-user strong,html[data-theme="dark"] #app.admin-mode #view-admin-dashboard .admin-hub-intro strong{color:#e8eef7!important}
 
+/* توحيد ألوان البطاقات الكبيرة على الأزرق */
+.talent-hero,.talent-admin-hero,.import-page-header,.transcript-page-header{background:linear-gradient(135deg,#12315f,#1d4f9c 60%,#3b82f6)!important}
+.dash-hero{background:linear-gradient(135deg,#12315f,#1d4f9c 60%,#3b82f6)!important}
+
