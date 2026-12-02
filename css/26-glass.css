@@ -100,4 +100,8 @@ table.data td,table.data th{font-variant-numeric:tabular-nums}
 .modal{animation:glIn .3s var(--gl-ease) both}
 .toast{border-radius:14px!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 @media print{#app::before,#app::after,.sidebar,.topbar,.btn{display:none!important}.main-area{margin:0!important}body{background:#fff!important}.card{box-shadow:none!important;backdrop-filter:none!important;background:#fff!important;border:1px solid #ccd}}
+/* الفترات الأكاديمية: ملاءمة التابلت بدون قص الأزرار */
+.adx-periods .adx-nowrap{white-space:normal!important;display:flex;flex-wrap:wrap;gap:.35rem;min-width:110px}
+.adx-periods .adx-nowrap .btn{margin:0}
+@media(max-width:1280px){.adx-periods th,.adx-periods td{padding:.55rem .5rem}.adx-periods input[type=datetime-local]{min-width:0;width:100%;max-width:150px;font-size:.74rem;padding:.35rem .4rem}}
 
