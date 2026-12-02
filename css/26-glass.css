@@ -63,3 +63,6 @@ html[data-theme="dark"] #app.admin-mode #view-admin-dashboard .admin-hub-user st
 .talent-hero,.talent-admin-hero,.import-page-header,.transcript-page-header{background:linear-gradient(135deg,#12315f,#1d4f9c 60%,#3b82f6)!important}
 .dash-hero{background:linear-gradient(135deg,#12315f,#1d4f9c 60%,#3b82f6)!important}
 
+.gpa-hero{background:linear-gradient(135deg,#12315f,#1d4f9c 60%,#3b82f6)!important;box-shadow:0 18px 42px rgba(29,79,156,.2)!important}
+@media(max-width:560px){.portal-clock-date,.portal-clock-calendar,.portal-clock-divider{display:none!important}.portal-clock{padding:.3rem .55rem;min-height:40px}.topbar-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
