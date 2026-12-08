@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="css/24-student-services.css?v=3" />
   <link rel="stylesheet" href="css/25-advising-ext.css?v=2" />
   <link rel="stylesheet" href="css/26-glass.css?v=12" />
+  <link rel="stylesheet" href="css/27-hubs.css?v=1" />
 </head>
 <body>
   <div id="toast" class="toast"></div>
@@ -205,39 +206,25 @@
             <section class="admin-hub-intro anim-fade-up">
               <div class="admin-hub-kicker"><i class="fas fa-shield-alt"></i> صلاحيات كاملة</div>
               <h1>مركز مدير النظام</h1>
-              <p>لوحة تحكم مركزية لتنظيم صلاحيات المنصة وبياناتها ومسارات العمل. اختر المجال المطلوب للوصول المباشر إلى أدوات الإدارة.</p>
+              <p>ابدأ بما يحتاج إجراء اليوم، ثم انتقل إلى المساحة التي تعمل فيها. كل مساحة تجمع الصفحات المترابطة تحتها في تبويبات.</p>
               <div class="admin-hub-user"><span class="admin-hub-avatar"><i class="fas fa-user-shield"></i></span><span><b id="admin-hub-name">مدير النظام</b><small>تحكم مركزي في منصة كلية العلوم</small></span></div>
             </section>
             <div class="admin-hub-summary" aria-label="ملخص مركز مدير النظام">
-              <div><span class="admin-summary-icon"><i class="fas fa-layer-group"></i></span><span><b>12</b><small>مساحة عمل</small></span></div>
+              <div><span class="admin-summary-icon"><i class="fas fa-layer-group"></i></span><span><b>5</b><small>مساحات عمل</small></span></div>
               <div><span class="admin-summary-icon"><i class="fas fa-key"></i></span><span><b>كامل</b><small>نطاق الصلاحيات</small></span></div>
               <div><span class="admin-summary-icon"><i class="fas fa-diagram-project"></i></span><span><b>مركزي</b><small>إدارة المنصة</small></span></div>
             </div>
-                        <div class="admin-hub-section-title"><div><h2>المتابعة والإشراف</h2><p>نظرة شاملة على الأداء الأكاديمي ومساحات الأدوار</p></div><span class="admin-hub-access"><i class="fas fa-check-circle"></i> وصول شامل</span></div>
-            <div class="admin-hub-grid">
-              <button class="admin-hub-card" onclick="App.navigate('dean-dashboard')"><span class="admin-hub-icon dean"><i class="fas fa-chart-pie"></i></span><span class="admin-hub-card-title">شاشة العميد</span><span class="admin-hub-card-desc">لوحة المؤشرات والمتابعة والإشراف على الأداء الأكاديمي والإداري.</span><span class="admin-hub-card-link">فتح لوحة العميد <i class="fas fa-arrow-left"></i></span></button>
-              <button class="admin-hub-card" onclick="App.navigate('student-dashboard')"><span class="admin-hub-icon student"><i class="fas fa-user-graduate"></i></span><span class="admin-hub-card-title">شاشة الطالب</span><span class="admin-hub-card-desc">معاينة مساحة الطالب وخدماته وخطته الدراسية والإرشاد الأكاديمي.</span><span class="admin-hub-card-link">فتح شاشة الطالب <i class="fas fa-arrow-left"></i></span></button>
+                        <div class="admin-hub-section-title"><div><h2>يحتاج إجراء اليوم</h2><p>أرقام حقيقية من الطلبات والرسائل المسجلة في المنصة</p></div><span class="admin-hub-access"><i class="fas fa-bolt"></i> مباشر</span></div>
+            <div class="adx-mini-stats mb-3" id="admin-ov-stats" aria-live="polite">
+              <div><b id="ov-adv-pending">—</b><span>طلبات إرشاد بانتظار المراجعة</span></div>
+              <div><b id="ov-svc-new">—</b><span>طلبات خدمات جديدة</span></div>
+              <div><b id="ov-voice-open">—</b><span>رسائل للعميد بلا رد</span></div>
+              <div><b id="ov-students">—</b><span>حسابات الطلاب</span></div>
             </div>
-            <div class="admin-hub-section-title"><div><h2>الطلبات والخدمات</h2><p>متابعة الطلبات الواردة والنماذج وبرامج الدعم</p></div></div>
-            <div class="admin-hub-grid">
-              <button class="admin-hub-card" onclick="App.navigate('staff-inbox')"><span class="admin-hub-icon requests"><i class="fas fa-inbox"></i></span><span class="admin-hub-card-title">الطلبات وسير العمل</span><span class="admin-hub-card-desc">متابعة الطلبات الواردة ومراجعة الإجراءات وحالات التنفيذ.</span><span class="admin-hub-card-link">إدارة الطلبات <i class="fas fa-arrow-left"></i></span></button>
-              <button class="admin-hub-card" onclick="App.navigate('forms-list')"><span class="admin-hub-icon forms"><i class="fas fa-file-alt"></i></span><span class="admin-hub-card-title">الإرشاد الأكاديمي</span><span class="admin-hub-card-desc">استعراض النماذج الإلكترونية ومسار تقديم الطلبات.</span><span class="admin-hub-card-link">فتح النماذج <i class="fas fa-arrow-left"></i></span></button>
-              <button class="admin-hub-card" onclick="App.navigate('talent-admin')"><span class="admin-hub-icon academic"><i class="fas fa-star"></i></span><span class="admin-hub-card-title">دعم الموهوبين</span><span class="admin-hub-card-desc">مراجعة طلبات التسجيل في برنامج دعم الموهوبين وتحديث حالاتها.</span><span class="admin-hub-card-link">فتح لوحة الموهوبين <i class="fas fa-arrow-left"></i></span></button>
-            </div>
-            <div class="admin-hub-section-title"><div><h2>الطلاب والإرشاد</h2><p>بيانات الطلاب وإسناد المرشدين والأعوام الجامعية</p></div></div>
-            <div class="admin-hub-grid">
-              <button class="admin-hub-card" onclick="App.navigate('students-mgmt')"><span class="admin-hub-icon students"><i class="fas fa-users"></i></span><span class="admin-hub-card-title">إدارة الطلاب</span><span class="admin-hub-card-desc">عرض بيانات الطلاب وإدارة سجلاتهم والوصول إلى البحث عن طالب.</span><span class="admin-hub-card-link">فتح إدارة الطلاب <i class="fas fa-arrow-left"></i></span></button>
-              <button class="admin-hub-card" onclick="App.navigate('assignments')"><span class="admin-hub-icon advisors"><i class="fas fa-user-tie"></i></span><span class="admin-hub-card-title">إسناد المرشدين</span><span class="admin-hub-card-desc">إدارة إسناد الطلاب إلى المرشدين ومراجعة التوزيعات.</span><span class="admin-hub-card-link">إدارة الإسناد <i class="fas fa-arrow-left"></i></span></button>
-              <button class="admin-hub-card" onclick="App.navigate('gpa-calc')"><span class="admin-hub-icon academic"><i class="fas fa-calendar-plus"></i></span><span class="admin-hub-card-title">الأعوام الجامعية</span><span class="admin-hub-card-desc">إدراج عام جامعي جديد ليظهر في حاسبة المعدل.</span><span class="admin-hub-card-link">إدارة الأعوام <i class="fas fa-arrow-left"></i></span></button>
-            </div>
-            <div class="admin-hub-section-title"><div><h2>مراكز البيانات</h2><p>رفع البيانات والسجلات الدراسية والنسخ الاحتياطي</p></div></div>
-            <div class="admin-hub-grid">
-              <button class="admin-hub-card" onclick="App.navigate('local-backup')"><span class="admin-hub-icon academic"><i class="fas fa-box-archive"></i></span><span class="admin-hub-card-title">نسخ البيانات واستعادتها</span><span class="admin-hub-card-desc">نقل سجل المنصة ورسائل صوت الطالب والمرفقات بين الأجهزة بملف مشفّر.</span><span class="admin-hub-card-link">فتح مركز النسخ <i class="fas fa-arrow-left"></i></span></button>
-            </div>
-            <div class="admin-hub-section-title"><div><h2>النظام والصلاحيات</h2><p>الحسابات والأدوار والأذونات المعتمدة</p></div></div>
-            <div class="admin-hub-grid">
-              <button class="admin-hub-card" onclick="App.navigate('users-mgmt')"><span class="admin-hub-icon users"><i class="fas fa-user-cog"></i></span><span class="admin-hub-card-title">المستخدمون والحسابات</span><span class="admin-hub-card-desc">متابعة الحسابات والأدوار وتفعيل المستخدمين وإدارة الوصول.</span><span class="admin-hub-card-link">إدارة المستخدمين <i class="fas fa-arrow-left"></i></span></button>
-            </div>
+            <div class="fw-bold text-sm mb-2">مهام سريعة</div>
+            <div class="qa-grid mb-3 ov-actions" id="admin-ov-actions"></div>
+            <div class="admin-hub-section-title"><div><h2>أحدث الطلبات</h2><p>آخر ما وصل من الطلاب — اضغط للانتقال إلى الطلب</p></div></div>
+            <div class="card"><div class="card-body" id="admin-ov-latest"></div></div>
           </div>
           <div id="view-imports" class="view hidden">
             <div class="import-page-header"><div><span class="dean-section-kicker">إدارة بيانات الطلاب</span><h1>مركز رفع بيانات الطلاب</h1><p>تحديث البيانات الأساسية وإسناد المرشدين من ملفات جاهزة، بعد التحقق والمعاينة.</p></div><span class="import-admin-badge"><i class="fas fa-lock"></i> مدير النظام فقط</span></div>
@@ -521,6 +508,16 @@
           <div id="view-student-voice" class="view hidden"><div id="student-voice-root"></div></div>
           <div id="view-voice-dean" class="view hidden"><div id="student-voice-dean-root"></div></div>
           <div id="view-voice-admin" class="view hidden"><div id="student-voice-admin-root"></div></div>
+
+          <!-- ===== مساحات عمل موحّدة: تُبنى تبويباتها من الصفحات الموجودة ===== -->
+          <div id="view-requests-all" class="view hidden"><div id="unified-requests-root"></div></div>
+          <div id="view-hub-requests" class="view hidden" data-hub="requests"></div>
+          <div id="view-hub-academic" class="view hidden" data-hub="academic"></div>
+          <div id="view-hub-support" class="view hidden" data-hub="support"></div>
+          <div id="view-hub-people" class="view hidden" data-hub="people"></div>
+          <div id="view-hub-academic-admin" class="view hidden" data-hub="academic-admin"></div>
+          <div id="view-hub-programs" class="view hidden" data-hub="programs"></div>
+          <div id="view-hub-system" class="view hidden" data-hub="system"></div>
         </main>
       </div>
     </div>
@@ -573,10 +570,10 @@
   <script src="js/vendor/63-student-services.js?v=2"></script>
   <script src="js/vendor/64-advising-ext.js?v=1"></script>
   <script src="js/vendor/65-advising-ext2.js?v=3"></script>
+  <script src="js/vendor/66-hub-ia.js?v=1"></script>
   <script src="js/vendor/41-ui-enhancements.js"></script>
 </body>
 </html>
-
 
 
 
