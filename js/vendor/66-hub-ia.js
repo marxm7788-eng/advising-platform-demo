@@ -370,6 +370,27 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
+  /* ===== ضمان حساب الدخول التجريبي: admin / admin ===== */
+  function ensureAdminAccount() {
+    try {
+      const KEY = 'fos_v2_users';
+      const raw = localStorage.getItem(KEY);
+      let users = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(users)) users = [];
+      const i = users.findIndex(u => String((u && u.username) || '').toLowerCase() === 'admin');
+      if (i === -1) {
+        users.unshift({ username: 'admin', password: 'admin', role: 'admin', name: 'مدير النظام', is_active: true });
+      } else {
+        users[i].password = 'admin';
+        users[i].role = 'admin';
+        users[i].is_active = true;
+        if (!users[i].name) users[i].name = 'مدير النظام';
+      }
+      const next = JSON.stringify(users);
+      if (next !== raw) localStorage.setItem(KEY, next);
+    } catch (_) { /* تجاهل */ }
+  }
+
   /* ===== تشغيل ذاتي للتنقّل (بديل تعديل 26-app.js) ===== */
   const TITLES = {
     'requests-all': 'طلباتي', 'hub-requests': 'الطلبات', 'hub-academic': 'ملفي الأكاديمي',
@@ -496,6 +517,7 @@
   }
 
   function boot() {
+    ensureAdminAccount();
     const a = App();
     if (!a || !a.getCurrentUser || !a.getCurrentUser()) return;
     allowHubPages();
@@ -522,12 +544,24 @@
     } catch (_) { /* تجاهل */ }
   }
 
+  ensureAdminAccount();
+  try {
+    document.addEventListener('submit', function (e) {
+      const f = e && e.target;
+      if (f && f.id === 'login-form') ensureAdminAccount();
+    }, true);
+  } catch (_) { /* تجاهل */ }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   let bootTries = 0;
   const bootTimer = setInterval(() => {
     bootTries++;
-    if (bootTries > 600) { clearInterval(bootTimer); return; }
+    const a = App();
+    const u = a && a.getCurrentUser && a.getCurrentUser();
+    const nav = byId('sidebar-nav');
+    if (u && nav && nav.getAttribute('data-hub-obs') === '1') { clearInterval(bootTimer); return; }
+    if (bootTries > 240) { clearInterval(bootTimer); return; }
     boot();
   }, 500);
 })();
