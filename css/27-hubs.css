@@ -43,3 +43,11 @@ html[data-theme="dark"] .hub-tab-count{background:rgba(91,157,255,.18);color:#bc
   .hub-tab i{display:none}
 }
 @media print{.hub-tabs{display:none!important}}
+
+/* تلميح بيانات الدخول التجريبي (أزرق فقط، فاتح وداكن) */
+.demo-creds { margin-top: .8rem; padding: .7rem .85rem; border: 1px solid rgba(37,99,235,.25); border-right: 3px solid #2563eb; border-radius: 10px; color: #1e3a8a; background: rgba(37,99,235,.07); font-size: .78rem; font-weight: 700; line-height: 1.7; display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.demo-creds i { color: #2563eb; }
+.demo-creds code { font-family: inherit; direction: ltr; display: inline-block; background: rgba(37,99,235,.12); border-radius: 6px; padding: 0 .45rem; color: #1d4ed8; }
+html[data-theme="dark"] .demo-creds { color: #cfe0ff; background: rgba(59,130,246,.12); border-color: rgba(96,165,250,.3); border-right-color: #60a5fa; }
+html[data-theme="dark"] .demo-creds i { color: #93c5fd; }
+html[data-theme="dark"] .demo-creds code { background: rgba(96,165,250,.18); color: #dbeafe; }
