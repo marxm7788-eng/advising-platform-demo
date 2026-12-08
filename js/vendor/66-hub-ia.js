@@ -4,6 +4,9 @@
 (function () {
   'use strict';
 
+  /* تشغيل ذاتي: لا يحتاج الملف أي تعديل على 26-app.js */
+  window.FOS_HUB_READY = true;
+
   const App = () => window.App;
   const byId = id => document.getElementById(id);
   const user = () => (App() && App().getCurrentUser && App().getCurrentUser()) || null;
@@ -366,4 +369,165 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* ===== تشغيل ذاتي للتنقّل (بديل تعديل 26-app.js) ===== */
+  const TITLES = {
+    'requests-all': 'طلباتي', 'hub-requests': 'الطلبات', 'hub-academic': 'ملفي الأكاديمي',
+    'hub-support': 'الخدمات والتواصل', 'hub-people': 'الطلاب', 'hub-academic-admin': 'الشؤون الأكاديمية',
+    'hub-programs': 'البرامج والدعم', 'hub-system': 'النظام'
+  };
+
+  function navCatalog() {
+    const r = role(), admin = r === 'admin', dean = r === 'dean', list = [];
+    if (r === 'student') {
+      return [
+        { section: 'الرئيسية' },
+        { id: 'student-dashboard', icon: 'fa-house', label: 'الرئيسية' },
+        { section: 'دراستي' },
+        { hub: 'requests', icon: 'fa-file-lines', label: 'طلباتي وخدماتي' },
+        { hub: 'academic', icon: 'fa-graduation-cap', label: 'ملفي الأكاديمي' },
+        { hub: 'support', icon: 'fa-headset', label: 'الخدمات والتواصل' }
+      ];
+    }
+    list.push({ section: 'الرئيسية' });
+    if (admin) list.push({ id: 'admin-dashboard', icon: 'fa-gauge-high', label: 'نظرة عامة' });
+    if (admin || dean) list.push({ id: 'dean-dashboard', icon: 'fa-chart-pie', label: 'لوحة العميد' });
+    list.push({ section: 'العمل اليومي' });
+    list.push({ hub: 'requests', icon: 'fa-inbox', label: 'الطلبات' });
+    list.push({ hub: 'people', icon: 'fa-users', label: 'الطلاب' });
+    if (canPage('periods') || canPage('assignments') || canPage('terms') || canPage('imports')) list.push({ hub: 'academic-admin', icon: 'fa-calendar-days', label: 'الشؤون الأكاديمية' });
+    if (dean && canPage('voice-dean')) list.push({ id: 'voice-dean', icon: 'fa-ear-listen', label: 'رسائل الطلاب' });
+    if (admin) {
+      list.push({ hub: 'programs', icon: 'fa-star', label: 'البرامج والدعم' });
+      list.push({ section: 'الإدارة' });
+      list.push({ hub: 'system', icon: 'fa-gears', label: 'النظام' });
+    }
+    return list;
+  }
+
+  function firstAllowed(key) {
+    const t = tabsFor(key);
+    for (let i = 0; i < t.length; i++) { if (canPage(t[i].view)) return t[i]; }
+    return null;
+  }
+
+  function renderNav() {
+    const nav = byId('sidebar-nav');
+    if (!nav) return;
+    const a = App();
+    const cur = (a.getCurrentView && a.getCurrentView()) || '';
+    const owner = ownerOf(cur);
+    const groups = [];
+    let g = null;
+    navCatalog().forEach(it => {
+      if (it.section) { g = { title: it.section, items: [] }; groups.push(g); return; }
+      if (it.hub && !firstAllowed(it.hub)) return;
+      if (!it.hub && !canPage(it.id)) return;
+      if (!g) { g = { title: 'عام', items: [] }; groups.push(g); }
+      g.items.push(it);
+    });
+    const html = groups.filter(x => x.items.length).map(x => {
+      const body = x.items.map(it => it.hub
+        ? '<button class="nav-item' + (owner === it.hub ? ' active' : '') + '" data-view="hub-' + it.hub + '" onclick="FOSHub.open(\'' + it.hub + '\')"><i class="fas ' + it.icon + '"></i> <span>' + it.label + '</span></button>'
+        : '<button class="nav-item' + (cur === it.id ? ' active' : '') + '" data-view="' + it.id + '" onclick="App.navigate(\'' + it.id + '\')"><i class="fas ' + it.icon + '"></i> <span>' + it.label + '</span></button>').join('');
+      return '<div class="nav-group expanded"><div class="nav-group-title nav-section-label">' + x.title + '</div><div class="nav-group-items">' + body + '</div></div>';
+    }).join('');
+    if (nav.getAttribute('data-hub-sig') === html) return;
+    nav.setAttribute('data-hub-sig', html);
+    nav.innerHTML = html || '<div class="text-muted text-xs p-3">لا توجد صفحات متاحة لهذا الدور</div>';
+    refreshNavCount();
+  }
+
+  /* الصلاحيات: نضيف صفحات المساحات إلى أدوار المستخدمين المحفوظة */
+  function allowHubPages() {
+    try {
+      const KEY = 'fos_v2_roles';
+      const raw = localStorage.getItem(KEY);
+      const roles = raw ? JSON.parse(raw) : null;
+      if (!Array.isArray(roles) || !roles.length) return;
+      const extra = {
+        student: ['requests-all', 'study-plan', 'gpa-calc'],
+        advisor: ['requests-all'], dean: ['requests-all'], manager: ['requests-all'],
+        coordinator: ['requests-all'], vice: ['requests-all'], affairs: ['requests-all'],
+        admin: ['requests-all', 'study-plan', 'gpa-calc', 'imports', 'transcripts']
+      };
+      let changed = false;
+      roles.forEach(r => {
+        if (!Array.isArray(r.pages)) return;
+        (extra[r.id] || []).forEach(p => { if (r.pages.indexOf(p) === -1) { r.pages.push(p); changed = true; } });
+      });
+      if (changed) {
+        localStorage.setItem(KEY, JSON.stringify(roles));
+        if (App().loadRoles) App().loadRoles();
+      }
+    } catch (_) { /* تجاهل */ }
+  }
+
+  function setTitle(viewId) {
+    const t = TITLES[viewId];
+    if (!t) return;
+    const el = byId('topbar-title');
+    if (el) el.textContent = t;
+  }
+
+  function pruneTabs() {
+    Object.keys(HUBS).forEach(k => {
+      const host = byId('view-hub-' + k);
+      if (!host) return;
+      host.querySelectorAll('.hub-tab').forEach(b => {
+        const v = b.getAttribute('data-hub-tab');
+        if (v && !canPage(v)) b.style.display = 'none';
+      });
+    });
+  }
+
+  function bootNavigate() {
+    const a = App();
+    if (!a || a.__hubNav || typeof a.navigate !== 'function') return;
+    const orig = a.navigate;
+    a.navigate = function (viewId, push) {
+      let id = viewId;
+      if (id === 'my-requests' && isStudent() && canPage('requests-all')) id = 'requests-all';
+      const out = orig.call(this, id, push);
+      try { sync(id); setTitle(id); pruneTabs(); } catch (_) { /* تجاهل */ }
+      return out;
+    };
+    a.__hubNav = true;
+  }
+
+  function boot() {
+    const a = App();
+    if (!a || !a.getCurrentUser || !a.getCurrentUser()) return;
+    allowHubPages();
+    bootNavigate();
+    build();
+    pruneTabs();
+    const nav = byId('sidebar-nav');
+    if (nav) {
+      renderNav();
+      if (nav.getAttribute('data-hub-obs') !== '1') {
+        nav.setAttribute('data-hub-obs', '1');
+        try {
+          new MutationObserver(() => {
+            if (nav.getAttribute('data-hub-sig') === nav.innerHTML) return;
+            nav.setAttribute('data-hub-sig', '');
+            renderNav();
+          }).observe(nav, { childList: true });
+        } catch (_) { /* تجاهل */ }
+      }
+    }
+    try {
+      const cur = (a.getCurrentView && a.getCurrentView()) || '';
+      if (cur) { sync(cur); setTitle(cur); }
+    } catch (_) { /* تجاهل */ }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  let bootTries = 0;
+  const bootTimer = setInterval(() => {
+    bootTries++;
+    if (bootTries > 600) { clearInterval(bootTimer); return; }
+    boot();
+  }, 500);
 })();
