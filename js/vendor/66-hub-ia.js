@@ -453,10 +453,17 @@
         : '<button class="nav-item' + (cur === it.id ? ' active' : '') + '" data-view="' + it.id + '" onclick="App.navigate(\'' + it.id + '\')"><i class="fas ' + it.icon + '"></i> <span>' + it.label + '</span></button>').join('');
       return '<div class="nav-group expanded"><div class="nav-group-title nav-section-label">' + x.title + '</div><div class="nav-group-items">' + body + '</div></div>';
     }).join('');
-    if (nav.getAttribute('data-hub-sig') === html) return;
-    nav.setAttribute('data-hub-sig', html);
+    if (nav.getAttribute('data-hub-sig') === nav.innerHTML && nav.innerHTML) return;
     nav.innerHTML = html || '<div class="text-muted text-xs p-3">لا توجد صفحات متاحة لهذا الدور</div>';
+    /* نخزّن بصمة ما كتبناه فعلاً في الصفحة (بعد التطبيع) حتى لا يدخل المراقب في حلقة */
+    nav.setAttribute('data-hub-sig', nav.innerHTML);
     refreshNavCount();
+    nav.setAttribute('data-hub-sig', nav.innerHTML);
+    /* بعد بناء الشريط (مثلًا بعد تسجيل الدخول) نزامن العرض الحالي حتى تُملأ البطاقات */
+    try {
+      const cur = (a.getCurrentView && a.getCurrentView()) || '';
+      if (cur) { sync(cur); setTitle(cur); }
+    } catch (_) { /* تجاهل */ }
   }
 
   /* الصلاحيات: نضيف صفحات المساحات إلى أدوار المستخدمين المحفوظة */
@@ -530,11 +537,14 @@
       if (nav.getAttribute('data-hub-obs') !== '1') {
         nav.setAttribute('data-hub-obs', '1');
         try {
-          new MutationObserver(() => {
+          let renders = 0;
+          const obs = new MutationObserver(() => {
             if (nav.getAttribute('data-hub-sig') === nav.innerHTML) return;
-            nav.setAttribute('data-hub-sig', '');
+            renders++;
+            if (renders > 200) { obs.disconnect(); return; }
             renderNav();
-          }).observe(nav, { childList: true });
+          });
+          obs.observe(nav, { childList: true });
         } catch (_) { /* تجاهل */ }
       }
     }
